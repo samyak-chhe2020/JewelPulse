@@ -1435,9 +1435,8 @@
           const el = document.getElementById(elId);
           if (!el) return;
           if (!usdOz || !usdInr) { el.innerHTML = `<span style="font-size:11px;color:rgba(255,255,255,.3)">Unavailable</span>`; return; }
-          const multiplier = label === 'gold' ? 10 : 1000;
-          const inr = (usdOz.price / 31.1035) * usdInr * multiplier;
-          const chg = usdOz.prev ? ((usdOz.price - usdOz.prev) / 31.1035) * usdInr * multiplier : 0;
+          const inr = usdOz.price;
+          const chg = usdOz.prev ? usdOz.price - usdOz.prev : 0;
           const up = chg > 0, dn = chg < 0;
           const cls = up ? 'nse-up' : dn ? 'nse-dn' : 'nse-flat';
           el.innerHTML = `<span class="metal-price">₹${Math.round(inr).toLocaleString('en-IN')}</span>` +
